@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "rootDir": "src",
+    "outDir": "dist",
+    "strict": true,
+    "types": ["vscode", "node"],
+    "sourceMap": true
+  },
+  "exclude": ["node_modules", ".vscode-test"]
+}

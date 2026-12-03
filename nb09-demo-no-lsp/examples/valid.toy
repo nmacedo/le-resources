@@ -1,0 +1,7 @@
+(decl total int)
+(set total (+ 2 3))
+(print total)
+(decl missing int)
+(set missing (+ total 1))
+(print missing)
+ 

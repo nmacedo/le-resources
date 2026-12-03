@@ -1,0 +1,57 @@
+{
+  "name": "nb09-toy-language-no-lsp",
+  "displayName": "NB09 Toy Language (without LSP)",
+  "description": "TextMate highlighting and Python/Lark diagnostics for the NB09 toy language.",
+  "version": "0.0.1",
+  "publisher": "course-demo",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:toy"
+  ],
+  "scripts": {
+    "compile": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.100.0",
+    "typescript": "^5.8.3",
+    "@types/node": "^22.0.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "toy",
+        "aliases": [
+          "Toy",
+          "toy"
+        ],
+        "extensions": [
+          ".toy"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "toy",
+        "scopeName": "source.toy",
+        "path": "./syntaxes/toy.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "NB09 Toy Language",
+      "properties": {
+        "nb09.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python executable with Lark installed."
+        }
+      }
+    }
+  }
+}
