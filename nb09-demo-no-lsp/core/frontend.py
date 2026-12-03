@@ -73,10 +73,6 @@ def parse_document(text):
         return None, [Diagnostic(message, *span, phase="syntactic", code=code)]
 
 
-def syntax_diagnostics(text):
-    return parse_document(text)[1]
-
-
 def semantic_diagnostic(token, message, code, severity="error"):
     return Diagnostic(
         message, token.line, token.column, token.end_line, token.end_column,
@@ -102,7 +98,6 @@ class FrontendAnalysis(Interpreter):
         self.read_names = set()
         self.diagnostics = []
         self.symbols = []
-        self.references = []
 
     def start(self, tree):
         self.visit_children(tree)
@@ -140,7 +135,6 @@ class FrontendAnalysis(Interpreter):
         name = tree.children[0]
         self.read_names.add(str(name))
         declaration = self.declarations.get(str(name))
-        self.references.append((name, declaration))
         if declaration is None:
             self.diagnostics.append(semantic_diagnostic(
                 name, f"'{name}' is not declared.", "undeclared-name",
@@ -171,25 +165,6 @@ def document_symbols(text):
         return []
 
     return inspect_tree(tree).symbols
-
-
-def hover_text(text, line, character):
-    """Return hover text at a zero-based position, or None if no symbol is there."""
-    tree, diagnostics = parse_document(text)
-    if diagnostics:
-        return None
-
-    for name, declaration in inspect_tree(tree).references:
-        start = name.column - 1
-        end = name.end_column - 1
-        if name.line - 1 == line and start <= character < end:
-            if declaration is not None:
-                return (
-                    f"`{name}`: `int`\n\n"
-                    f"Declared at line {declaration.line}."
-                )
-    return None
-
 
 def main():
     text = sys.stdin.read()
